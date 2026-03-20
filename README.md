@@ -1,46 +1,49 @@
 # cli-dashboard — Obsidian Project Sync
 
-Monorepo com duas interfaces (CLI e Web) que sincronizam e visualizam dados de projetos extraídos diretamente de arquivos Markdown do Obsidian (`docs/projetos.md`).
+Monorepo with two interfaces (CLI & Web) that sync and visualize project data extracted directly from Obsidian Markdown files (`docs/projetos.md`).
 
-| Interface | Tecnologia | Descrição |
-|-----------|------------|-----------|
-| **cli/**  | Python + Rich | Dashboard de terminal para acesso rápido |
-| **web/**  | Next.js + Tailwind | Painel visual moderno com estética Dark Tech |
+| Interface | Technology | Description |
+|-----------|------------|-------------|
+| **cli/** | Python + Rich | Terminal dashboard for quick access |
+| **web/** | Next.js + Tailwind | Modern visual panel with Dark Tech aesthetic |
 
-## Estrutura do Monorepo
-
+## Monorepo Structure
 ```
 cli-dashboard/
-├── docs/           # Fonte de Dados (Cofre Obsidian)
+├── docs/           # Data Source (Obsidian Vault)
 │   └── projetos.md
-├── cli/            # Interface de Terminal
+├── cli/            # Terminal Interface
 │   ├── dashboard.py
 │   └── requirements.txt
-├── web/            # Interface Web (Next.js)
+├── web/            # Web Interface (Next.js)
 │   ├── app/
 │   ├── components/
 │   └── lib/
 └── README.md
 ```
 
-## Como Operar
+## How to Run
 
-### 1. Interface CLI
-Acesse rapidamente o status dos projetos pelo terminal:
+### 1. CLI Interface
+
+Quickly access project status from the terminal:
 ```bash
 cd cli
 pip3 install -r requirements.txt
 python3 dashboard.py
 ```
 
-### 2. Interface Web
-Visualize o ecossistema de projetos em um dashboard moderno:
+### 2. Web Interface
+
+Visualize your project ecosystem in a modern dashboard:
 ```bash
 cd web
 npm install
 npm run dev
 ```
-Acesse em: [http://localhost:3000](http://localhost:3000)
 
-## Sincronização
-O sistema utiliza o arquivo `docs/projetos.md` como única fonte de verdade. Qualquer alteração na tabela Markdown dentro do Obsidian será refletida instantaneamente em ambos os dashboards ao recarregar.
+Access at: [http://localhost:3000](http://localhost:3000)
+
+## Sync
+
+The system uses `docs/projetos.md` as the single source of truth. Any change to the Markdown table inside Obsidian is instantly reflected in both dashboards on reload.
