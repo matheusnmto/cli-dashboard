@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-accent: #4DBFFF;
+  --color-accent-dark: #1A3A5C;
+  --color-surface: #0D1017;
+}
+
+:root {
+  --bg: #080A0F;
+  --surface: #0D1017;
+  --white: #F0EDE6;
+  --muted: rgba(240, 237, 230, 0.45);
+  --hint: rgba(240, 237, 230, 0.18);
+  --accent: #4DBFFF;
+  --accent-dark: #1A3A5C;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-md: rgba(255, 255, 255, 0.12);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Base Layout Container */
+.layout-container {
+  width: 100%;
+  max-width: 1200px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (min-width: 768px) {
+  .layout-container {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout-container {
+    padding-left: 8vw; /* Fixed left margin relative to screen size instead of perfectly centered */
+    padding-right: 4rem;
+  }
+}
+
+/* ── Scroll Reveal ──────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Hero Stagger ───────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-line { animation: fadeUp 600ms ease-out both; }
+.hero-line:nth-child(1) { animation-delay: 0ms; }
+.hero-line:nth-child(2) { animation-delay: 120ms; }
+.hero-line:nth-child(3) { animation-delay: 240ms; }
+.hero-line:nth-child(4) { animation-delay: 360ms; }
+
+/* ── Badge ──────────────────────────────────────── */
+.badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(77, 191, 255, 0.25);
+  background: rgba(77, 191, 255, 0.06);
+  color: var(--accent);
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ── Buttons ────────────────────────────────────── */
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: #080A0F;
+  background: #4DBFFF;
+  padding: 10px 24px;
+  border-radius: 6px;
+  border: none;
+  letter-spacing: 0.04em;
+  transition: opacity 150ms ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { opacity: 0.88; }
+
+.btn-ghost {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  padding: 10px 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-md);
+  transition: color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.25); }
+
+/* ── Project List Item ──────────────────────────── */
+.project-item {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.project-item:last-child { border-bottom: 1px solid var(--border); }
+.project-item .project-name { transition: transform 200ms ease, color 200ms ease; }
+.project-item .project-arrow { color: var(--hint); transition: color 200ms ease; font-size: 18px; }
+.project-item:hover .project-name { transform: translateX(6px); }
+.project-item:hover .project-arrow { color: var(--accent); }
